@@ -45,7 +45,7 @@ namespace webassign1
                         string name = user["name"];
                         string googleId = user["id"]; // Get the unique Google ID
 
-                        // --- Step 3: Check if this Google user already exists in your DB ---
+                        // --- Step 3: Check if this Google user already exists in your DB --
                         string wuGeeUsername = FindUserByGoogleId(googleId);
 
                         if (wuGeeUsername != null)
