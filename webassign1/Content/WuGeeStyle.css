@@ -1,0 +1,253 @@
+﻿/* Content/WuGeeStyle.css - WuGee System Custom Styles (Final Merged Version) */
+
+/* --- 1. BRAND VARIABLES AND DEFAULTS --- */
+:root {
+    --wu-gee-dark-blue: #1C3144; /* Primary Navbar, Heading Color */
+    --wu-gee-teal: #1e847f; /* Accent, CTA Button Color */
+    --wu-gee-dark-hover: #176864; /* Darker teal for button hover */
+    --wu-gee-light-text: #f0f8ff;
+    --wu-gee-light-bg: #f8f9fa; /* Bootstrap's light gray */
+}
+
+/* Base Body and Font Settings */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--wu-gee-light-bg);
+    color: #212529;
+}
+
+/* Content Area Padding */
+.body-content {
+    padding-top: 70px;
+    padding-bottom: 50px;
+    min-height: calc(100vh - 120px);
+}
+
+/* --- 2. NAVIGATION AND BUTTON STYLES --- */
+
+/* Custom Navbar Background */
+.bg-wu-gee {
+    background-color: var(--wu-gee-dark-blue) !important;
+    border-bottom: 3px solid var(--wu-gee-teal);
+}
+
+/* Primary CTA Button (Teal) */
+.btn-wu-gee-primary {
+    background-color: var(--wu-gee-teal) !important;
+    border-color: var(--wu-gee-teal) !important;
+    color: white !important;
+    transition: all 0.3s ease-in-out;
+    font-size: 1.25rem;
+    padding: 0.75rem 2rem;
+}
+
+    .btn-wu-gee-primary:hover {
+        background-color: var(--wu-gee-dark-hover) !important;
+        border-color: var(--wu-gee-dark-hover) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+/* Secondary Button (Outline Contrast Fix for Hero Section) */
+.btn-outline-contrast {
+    color: white !important; /* Text is white */
+    border-color: white !important; /* Border is white */
+    background-color: transparent !important;
+    transition: all 0.3s ease-in-out;
+    font-size: 1.25rem;
+    padding: 0.75rem 2rem;
+}
+
+    .btn-outline-contrast:hover {
+        color: var(--wu-gee-dark-blue) !important; /* Text becomes dark on hover */
+        background-color: white !important;
+        border-color: white !important;
+    }
+
+
+/* --- 3. HOMEPAGE HERO SECTION STYLING  --- */
+
+/* 1. HERO SECTION STYLING */
+.hero-section {
+    background-color: var(--wu-gee-dark-blue); /* Fallback color */
+    background-image: url('/Images/math-background.jpg'); /* Replace with a suitable math-related background image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative; /* Needed for overlay */
+    color: white; /* Ensure text is white */
+    min-height: 550px; /* Increased height for visual impact */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Hide overflowing parts of the image */
+}
+
+    /* Add a dark overlay for better text readability */
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6); /* Darker overlay for text contrast */
+        z-index: 1; /* Place overlay above background image but below content */
+    }
+
+    /* Ensure content is above the overlay */
+    .hero-section > .container {
+        position: relative;
+        z-index: 2; /* Content sits above the overlay */
+    }
+
+.hero-logo {
+    height: 80px; /* Adjust size as needed */
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5)); /* Subtle shadow for logo */
+}
+
+.hero-section h1 {
+    font-size: 4rem; /* Even larger font size for impact */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4); /* Stronger shadow for readability */
+    color: white; /* Ensure heading is white */
+}
+
+.hero-section .lead {
+    font-size: 1.5rem; /* Larger lead text */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Shadow for lead text */
+    color: #e0e0e0; /* Slightly off-white for contrast */
+}
+
+/* Call-to-Action Button Style (wu-gee-cta class) */
+.wu-gee-cta {
+    background-color: var(--wu-gee-teal) !important;
+    border-color: var(--wu-gee-teal) !important;
+    font-size: 1.25rem; /* Larger buttons */
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+    .wu-gee-cta:hover {
+        background-color: #176864 !important;
+        border-color: #176864 !important;
+        transform: translateY(-3px); /* More pronounced lift on hover */
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+/* Feature Cards */
+.feature-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 0.75rem; /* Slightly rounded corners */
+}
+
+    .feature-card:hover {
+        transform: translateY(-5px); /* Lift card on hover */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important; /* Stronger shadow */
+    }
+
+    .feature-card i { /* Icons within feature cards */
+        color: var(--wu-gee-teal);
+        transition: color 0.3s;
+    }
+
+    .feature-card:hover i {
+        color: var(--wu-gee-dark-blue); /* Change icon color on hover */
+    }
+
+/* Testimonial Carousel styles */
+.carousel-item p {
+    font-style: italic;
+    color: var(--wu-gee-dark-blue);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5); /* Make carousel arrows visible */
+    border-radius: 50%;
+}
+
+/* --- 1. COURSE HIGHLIGHT SECTION STYLING --- */
+
+/* Background for cards to make the teal border pop */
+.course-highlight-card {
+    /* Subtle background colors for visual separation */
+    background-color: var(--wu-gee-light-bg); 
+    border-radius: 12px !important; 
+    transition: transform 0.3s ease;
+    border: 1px solid #ddd;
+}
+
+.course-highlight-card:hover {
+    transform: scale(1.02); /* Slight lift on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.course-highlight-card .fa-4x {
+    /* Styles the large icons */
+    color: var(--wu-gee-teal);
+    transition: color 0.3s;
+}
+
+.course-highlight-card:hover .fa-4x {
+    color: var(--wu-gee-dark-blue); /* Color shift on hover */
+}
+
+/* --- 2. CALL TO ENROLL BANNER (IMPACT SECTION) --- */
+
+.cta-banner {
+    /* Uses the brand's primary color for a high-impact section */
+    background-color: var(--wu-gee-dark-blue); 
+    /* Ensures rounded corners on the section */
+    border-radius: 15px; 
+    padding: 60px 0 !important;
+}
+
+.cta-banner h2 {
+    /* Overrides default white to use a bold style */
+    color: white !important; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Final CTA Button (Attention grabbing color) */
+.wu-gee-cta-final {
+    background-color: #ffc107 !important; /* Bootstrap Warning/Gold color */
+    border-color: #ffc107 !important;
+    color: var(--wu-gee-dark-blue) !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 10px 40px;
+    transition: transform 0.2s;
+}
+
+.wu-gee-cta-final:hover {
+    transform: scale(1.05); /* Pop effect */
+    background-color: #ffcd39 !important;
+}
+.bg-info-soft {
+    background-color: #e6f7ff;
+}
+.google-btn:hover {
+    background-color: #f7f7f7;
+}
+
+.google-btn img {
+    height: 18px; /* Adjust this to your desired size */
+    width: 18px;
+    margin-right: 8px;
+    object-fit: contain;
+    max-width: 250px;
+}
+
+.google-btn span {
+    flex: 1;
+    text-align: center;
+}
+:root {
+    --bg-light: #ffffff;
+    --bg-dark: #121212;
+    --card-light: #ffffff;
+    --card-dark: #1e1e1e;
+    --text-light: #1c3144;
+    --text-dark: #f0f0f0;
+}
+
