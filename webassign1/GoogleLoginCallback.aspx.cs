@@ -18,8 +18,8 @@ namespace webassign1
             string code = Request.QueryString["code"];
             if (code != null)
             {
-                string clientId = "682134350369-jfpb8osh0uotjb9reu1tcqgnbdueaqvn.apps.googleusercontent.com";
-                string clientSecret = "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";
+                string clientId = "";
+                string clientSecret = "";
                // string redirectUri = "https://localhost:44332/GoogleLoginCallback.aspx";
                 string redirectUri = HttpContext.Current.Request.Url.GetLeftPart(UriPartial.Authority) + "/GoogleLoginCallback.aspx";
 
